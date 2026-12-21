@@ -39,11 +39,11 @@ export function Navigation() {
       : 'text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white'
 
   return (
-    <nav aria-label="Main" className="glass sticky top-0 z-50">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav aria-label="Main" className="sticky top-0 z-50 border-b border-gray-200 dark:border-gray-800 bg-paper/90 dark:bg-ink/90 backdrop-blur">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16">
           <div className="flex items-center space-x-8">
-            <Link href="/" className="font-bold text-xl text-gray-900 dark:text-white hover:text-blue-700 dark:hover:text-blue-400 transition-colors">
+            <Link href="/" className="font-semibold text-lg text-gray-900 dark:text-white hover:text-accent-700 dark:hover:text-accent-400 transition-colors">
               Jude Oyovbaire
             </Link>
             <ul className="hidden md:flex space-x-6">
@@ -82,7 +82,7 @@ export function Navigation() {
             </a>
             <a
               href={CV_PATH}
-              className="px-4 py-2 bg-blue-700 text-white rounded-lg hover:bg-blue-800 transition-colors text-sm font-medium flex items-center gap-2"
+              className="px-3 py-1.5 border border-gray-300 dark:border-gray-700 rounded-md text-gray-900 dark:text-white hover:border-accent-600 dark:hover:border-accent-400 transition-colors text-sm font-medium flex items-center gap-2"
               download
               aria-label="Download CV"
             >
@@ -107,7 +107,7 @@ export function Navigation() {
         id="mobile-menu"
         ref={menuRef}
         hidden={!isMenuOpen}
-        className="md:hidden border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900"
+        className="md:hidden border-t border-gray-200 dark:border-gray-800 bg-paper dark:bg-ink"
       >
           <ul className="px-4 py-3 space-y-1">
             {siteLinks.map((link) => (

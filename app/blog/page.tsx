@@ -25,7 +25,7 @@ export default function Blog() {
         <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">Writing</h1>
         <p className="text-lg text-gray-600 dark:text-gray-300 mb-10 max-w-3xl">
           Posts on platform decisions, GPU scheduling and LLM infrastructure, written from work I
-          have done. Also available as an <a href="/feed.xml" className="text-blue-700 dark:text-blue-400 underline underline-offset-2">RSS feed</a>.
+          have done. Also available as an <a href="/feed.xml" className="text-accent-700 dark:text-accent-400 underline underline-offset-2">RSS feed</a>.
         </p>
 
         {/* Published Posts */}
@@ -37,11 +37,11 @@ export default function Blog() {
                 <Link
                   key={post.slug}
                   href={`/blog/${post.slug}`}
-                  className="group block bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 hover:border-blue-300 dark:hover:border-blue-700 hover:shadow-md transition-all"
+                  className="group block rounded-md border border-gray-200 dark:border-gray-700 p-6 hover:border-accent-300 dark:hover:border-accent-700 hover:shadow-md transition-all"
                 >
                   <article>
                     <div className="flex flex-wrap items-center gap-3 mb-3">
-                      <span className="px-2.5 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-full text-xs font-medium">
+                      <span className="px-2.5 py-1 bg-accent-100 dark:bg-accent-900/30 text-accent-700 dark:text-accent-300 rounded-full text-xs font-medium">
                         {post.category}
                       </span>
                       <span className="flex items-center gap-1 text-sm text-gray-600 dark:text-gray-400">
@@ -53,7 +53,7 @@ export default function Blog() {
                         {post.readTime}
                       </span>
                     </div>
-                    <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-blue-700 dark:group-hover:text-blue-400">
+                    <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-accent-700 dark:group-hover:text-accent-400">
                       {post.title}
                     </h3>
                     <p className="text-gray-600 dark:text-gray-400 mb-4">
@@ -70,7 +70,7 @@ export default function Blog() {
                           </span>
                         ))}
                       </div>
-                      <span className="inline-flex items-center gap-1 text-blue-700 dark:text-blue-400 text-sm font-medium">
+                      <span className="inline-flex items-center gap-1 text-accent-700 dark:text-accent-400 text-sm font-medium">
                         Read more <ArrowRight size={14} />
                       </span>
                     </div>

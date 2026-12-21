@@ -7,8 +7,8 @@ export function SideProjectCard({ project }: { project: SideProject }) {
   const status = statusConfig[project.status]
   const StatusIcon = status.icon
   return (
-    <article className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 flex flex-col">
-      <span className={`self-start inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium mb-3 ${status.color}`}>
+    <article className=" rounded-md border border-gray-200 dark:border-gray-700 p-6 flex flex-col">
+      <span className={`self-start inline-flex items-center gap-1.5 px-2 py-0.5 rounded font-mono text-xs mb-3 ${status.color}`}>
         <StatusIcon size={12} aria-hidden="true" />
         {status.label}
       </span>
@@ -24,7 +24,7 @@ export function SideProjectCard({ project }: { project: SideProject }) {
               <li
                 key={milestone.name}
                 className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs ${milestone.completed
-                  ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300'
+                  ? 'bg-accent-100 text-accent-800 dark:bg-accent-900/30 dark:text-accent-300'
                   : 'bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300'
                   }`}
               >

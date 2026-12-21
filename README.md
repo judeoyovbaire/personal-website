@@ -12,7 +12,7 @@ targets are labelled as targets, and side projects carry their real status.
 
 | Route | What it shows |
 |---|---|
-| `/` | Positioning, three proof points, three scale figures, latest writing |
+| `/` | Positioning sentence, the two pillars with links to evidence, latest writing |
 | `/work` | Production case studies: context, decisions with alternatives and trade-offs, measured impact |
 | `/lab` | The GPU inference lab, plus earlier learning projects with their real status |
 | `/blog` | Writing, newest first; one page per post under `/blog/<slug>`; RSS at `/feed.xml` |

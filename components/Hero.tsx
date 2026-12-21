@@ -1,68 +1,47 @@
-import { MapPin, Building, Mail, ExternalLink, FileText } from 'lucide-react'
+import { Mail } from 'lucide-react'
 import { CV_PATH } from '@/components/siteLinks'
+
+const textLink =
+  'font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-600 underline-offset-4 hover:decoration-accent-600 dark:hover:decoration-accent-400 transition-colors'
 
 export function Hero() {
   return (
-    <section className="mb-12">
-      <h1
-        className="fade-in-up text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-6"
-        style={{ animationDelay: '0.05s' }}
-      >
-        Secure, sovereign AI platforms
-        <br />
-        <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-          for regulated industries
-        </span>
-      </h1>
-
-      <p
-        className="fade-in-up text-xl text-gray-700 dark:text-gray-300 mb-6 max-w-3xl"
-        style={{ animationDelay: '0.1s' }}
-      >
-        I design and secure the platforms that let regulated companies run AI in production, from
-        GPU inference to the controls around AI agents. I lead the infrastructure team in a
-        regulated healthcare environment, where I own our production LLM gateway, and I publish
-        vLLM benchmarks from real GPUs on my own time.
+    <section className="fade-in-up pt-6 md:pt-14 pb-14 md:pb-20">
+      <p className="font-mono text-xs uppercase tracking-widest text-gray-600 dark:text-gray-400 mb-6">
+        Jude Oyovbaire · Amsterdam
       </p>
 
-      <div
-        className="fade-in-up flex flex-wrap gap-4 text-sm text-gray-600 dark:text-gray-400 mb-8"
-        style={{ animationDelay: '0.15s' }}
-      >
-        <span className="flex items-center gap-2">
-          <MapPin size={16} aria-hidden="true" />
-          Amsterdam, Netherlands
-        </span>
-        <span className="flex items-center gap-2">
-          <Building size={16} aria-hidden="true" />
-          myTomorrows
-        </span>
-      </div>
+      <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.1] text-gray-900 dark:text-white max-w-4xl mb-8">
+        I design and secure sovereign AI platforms, from GPU inference to agent controls,{' '}
+        <span className="text-accent-700 dark:text-accent-400">for regulated industries.</span>
+      </h1>
 
-      <div className="fade-in-up flex flex-wrap gap-4" style={{ animationDelay: '0.2s' }}>
+      <p className="text-lg md:text-xl leading-relaxed text-gray-700 dark:text-gray-300 max-w-2xl mb-4">
+        I lead the infrastructure team at myTomorrows, a regulated healthcare company, where I own
+        the production LLM gateway. On my own time I measure self-hosted LLM serving on real GPUs
+        and publish the numbers with their method.
+      </p>
+
+      <p className="font-mono text-xs text-gray-600 dark:text-gray-400 mb-10">
+        10+ years in healthcare, defence intelligence, eCommerce and fintech
+      </p>
+
+      <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
         <a
           href="mailto:judeoyovbaire@gmail.com"
-          className="px-6 py-3 bg-blue-700 text-white rounded-lg font-semibold hover:bg-blue-800 transition-colors flex items-center gap-2"
+          className="px-5 py-2.5 bg-accent-700 text-white rounded-md font-semibold hover:bg-accent-800 transition-colors inline-flex items-center gap-2"
         >
           <Mail size={18} aria-hidden="true" />
           Get in touch
         </a>
-        <a
-          href={CV_PATH}
-          download
-          className="px-6 py-3 border border-gray-300 dark:border-gray-700 rounded-lg font-semibold text-gray-900 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors flex items-center gap-2"
-        >
-          <FileText size={18} aria-hidden="true" />
-          Download CV
+        <a href={CV_PATH} download className={textLink}>
+          CV (PDF)
         </a>
-        <a
-          href="https://www.linkedin.com/in/judeoyovbaire/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="px-6 py-3 border border-gray-300 dark:border-gray-700 rounded-lg font-semibold text-gray-900 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors flex items-center gap-2"
-        >
-          <ExternalLink size={18} aria-hidden="true" />
+        <a href="https://www.linkedin.com/in/judeoyovbaire/" target="_blank" rel="noopener noreferrer" className={textLink}>
           LinkedIn
+        </a>
+        <a href="https://github.com/judeoyovbaire" target="_blank" rel="noopener noreferrer" className={textLink}>
+          GitHub
         </a>
       </div>
     </section>
