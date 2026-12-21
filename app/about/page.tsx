@@ -86,7 +86,7 @@ export default function About() {
           <h2 id="principles" className="text-2xl font-bold text-gray-900 dark:text-white mb-4">How I work</h2>
           <ul className="grid sm:grid-cols-2 gap-4">
             {principles.map((principle) => (
-              <li key={principle.title} className="p-4 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
+              <li key={principle.title} className="p-4 rounded-md border border-gray-200 dark:border-gray-700">
                 <h3 className="font-semibold text-gray-900 dark:text-white mb-1">{principle.title}</h3>
                 <p className="text-sm text-gray-700 dark:text-gray-300">{principle.body}</p>
               </li>

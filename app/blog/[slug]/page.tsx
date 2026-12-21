@@ -118,7 +118,7 @@ function parseMarkdown(content: string): React.ReactNode[] {
       elements.push(
         <blockquote
           key={key++}
-          className="border-l-4 border-blue-500 pl-4 my-6 text-gray-700 dark:text-gray-300 italic"
+          className="border-l-4 border-accent-500 pl-4 my-6 text-gray-700 dark:text-gray-300 italic"
           dangerouslySetInnerHTML={{ __html: formatInline(quoteLines.join(' ')) }}
         />
       )
@@ -214,7 +214,7 @@ function formatInline(text: string): string {
   return escapeHtml(text)
     .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-gray-900 dark:text-white">$1</strong>')
     .replace(/`([^`]+)`/g, '<code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm font-mono">$1</code>')
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="text-blue-700 dark:text-blue-400 underline underline-offset-2" target="_blank" rel="noopener noreferrer">$1</a>')
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="text-accent-700 dark:text-accent-400 underline underline-offset-2" target="_blank" rel="noopener noreferrer">$1</a>')
 }
 
 export default async function BlogPost({ params }: Props) {
@@ -232,7 +232,7 @@ export default async function BlogPost({ params }: Props) {
       <Navigation />
       <BlogPostingJsonLd post={post} />
       <main id="content" className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <Link href="/blog" className="inline-flex items-center gap-2 text-blue-700 dark:text-blue-400 hover:underline mb-6">
+        <Link href="/blog" className="inline-flex items-center gap-2 text-accent-700 dark:text-accent-400 hover:underline mb-6">
           <ArrowLeft size={16} />
           Back to Writing
         </Link>
@@ -240,7 +240,7 @@ export default async function BlogPost({ params }: Props) {
         <article>
           <header className="mb-8">
             <div className="flex flex-wrap items-center gap-3 mb-4">
-              <span className="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-full text-sm font-medium">
+              <span className="px-3 py-1 bg-accent-100 dark:bg-accent-900/30 text-accent-700 dark:text-accent-300 rounded-full text-sm font-medium">
                 {post.category}
               </span>
               <span className="flex items-center gap-1.5 text-sm text-gray-600 dark:text-gray-400">

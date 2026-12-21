@@ -14,11 +14,12 @@ export function renderOgImage({ eyebrow, title, footer }: { eyebrow: string; tit
           flexDirection: 'column',
           justifyContent: 'space-between',
           padding: '72px',
-          background: 'linear-gradient(135deg, #0b1220 0%, #111827 55%, #312e81 100%)',
+          background: '#0b0f12',
+          borderBottom: '12px solid #0f766e',
           color: '#f9fafb',
         }}
       >
-        <div style={{ display: 'flex', fontSize: 28, color: '#93c5fd', letterSpacing: 1 }}>{eyebrow}</div>
+        <div style={{ display: 'flex', fontSize: 28, color: '#5eead4', letterSpacing: 1 }}>{eyebrow}</div>
         <div style={{ display: 'flex', fontSize: title.length > 70 ? 54 : 64, fontWeight: 700, lineHeight: 1.15 }}>
           {title}
         </div>
