@@ -8,7 +8,7 @@ export const DEFAULT_OG_IMAGE = {
   url: '/opengraph-image',
   width: 1200,
   height: 630,
-  alt: 'Jude Oyovbaire: Platform Engineer for AI Infrastructure',
+  alt: 'Jude Oyovbaire: Secure, sovereign AI platforms for regulated industries',
 }
 
 export const baseOpenGraph: NonNullable<Metadata['openGraph']> = {

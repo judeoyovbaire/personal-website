@@ -288,7 +288,7 @@ export default async function BlogPost({ params }: Props) {
                 Written by Jude Oyovbaire
               </p>
               <p className="text-sm text-gray-600 dark:text-gray-400">
-                Platform Engineer, AI Infrastructure
+                Secure, sovereign AI platforms for regulated industries
               </p>
             </div>
             <a

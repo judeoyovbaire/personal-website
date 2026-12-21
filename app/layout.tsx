@@ -16,14 +16,14 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://judaire.io'),
-  title: 'Jude Oyovbaire - Platform Engineer, AI Infrastructure',
-  description: 'Platform engineer leading an infrastructure team: a production LLM gateway in a regulated healthcare environment, Kubernetes platforms, and a spot-GPU inference lab on EKS. 10+ years of platform engineering.',
-  keywords: 'Platform Engineer, AI Infrastructure, MLOps, DevOps Engineer, Kubernetes, AWS, Azure, GCP, Databricks, GPU, Amsterdam, FinOps, vLLM, KServe, LLM serving',
+  title: 'Jude Oyovbaire - Secure, sovereign AI platforms for regulated industries',
+  description: 'I design and secure sovereign AI platforms for regulated industries, from GPU inference to agent controls: a production LLM gateway in healthcare, and measured vLLM benchmarks on Kubernetes GPUs.',
+  keywords: 'Sovereign AI, AI platform security, AI infrastructure, LLM gateway, GPU inference, vLLM, KServe, Kubernetes, agent security, policy as code, EU data residency, regulated industries, platform engineering, Amsterdam',
   authors: [{ name: 'Jude Oyovbaire', url: 'https://judaire.io' }],
   creator: 'Jude Oyovbaire',
   openGraph: {
-    title: 'Jude Oyovbaire - Platform Engineer, AI Infrastructure',
-    description: 'Platform engineer for AI infrastructure: a production LLM gateway in healthcare, Kubernetes platforms, and a spot-GPU inference lab on EKS.',
+    title: 'Jude Oyovbaire - Secure, sovereign AI platforms for regulated industries',
+    description: 'Secure, sovereign AI platforms for regulated industries, from GPU inference to agent controls.',
     type: 'website',
     locale: 'en_US',
     siteName: 'Jude Oyovbaire',
@@ -31,8 +31,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Jude Oyovbaire - Platform Engineer, AI Infrastructure',
-    description: 'Platform engineer for AI infrastructure: a production LLM gateway in healthcare, Kubernetes platforms, and a spot-GPU inference lab on EKS.',
+    title: 'Jude Oyovbaire - Secure, sovereign AI platforms for regulated industries',
+    description: 'Secure, sovereign AI platforms for regulated industries, from GPU inference to agent controls.',
   },
 }
 

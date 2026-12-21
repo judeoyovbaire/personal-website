@@ -16,7 +16,7 @@ export function Footer() {
               Jude Oyovbaire
             </Link>
             <p className="mt-2 text-gray-600 dark:text-gray-400 text-sm">
-              Platform engineer for AI infrastructure.
+              Secure, sovereign AI platforms for regulated industries, from GPU inference to agent controls.
             </p>
           </div>
 

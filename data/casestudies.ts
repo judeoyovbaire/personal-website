@@ -28,7 +28,7 @@ export interface CaseStudy {
     metric: string
     value: string
   }[]
-  link?: { href: string; label: string }
+  links?: { href: string; label: string }[]
 }
 
 export const caseStudies: CaseStudy[] = [
@@ -83,7 +83,7 @@ export const caseStudies: CaseStudy[] = [
       myRole: 'Led platform architecture and implementation. Designed the IaC structure, implemented auto-scaling policies, and built the CI/CD pipelines. Collaborated with data engineering teams to define self-service patterns.',
     },
     impact: [
-      { metric: 'Cost Reduction', value: '35% (~€420K/year)' },
+      { metric: 'Cost Reduction', value: '35%' },
       { metric: 'Processing Speed', value: '3x faster' },
       { metric: 'Deployment Automation', value: '100%' },
       { metric: 'Time to New Environment', value: '< 30 minutes' },
@@ -140,7 +140,6 @@ export const caseStudies: CaseStudy[] = [
       myRole: 'Led the platform team through the migration. Designed the target architecture, built the observability stack and led the ELK to OpenSearch migration, created migration runbooks, and mentored teams on Kubernetes adoption. Personally migrated critical checkout services.',
     },
     impact: [
-      { metric: 'Annual Savings', value: '€500K+' },
       { metric: 'Deployment Time', value: '2 hours → 15 min (85% faster)' },
       { metric: 'Deployment Frequency', value: 'Weekly → 50+/day' },
       { metric: 'Self-Service Adoption', value: '85% of teams' },
@@ -213,7 +212,7 @@ export const caseStudies: CaseStudy[] = [
     pillar: 'ai',
     kind: 'lab',
     context: {
-      description: 'An LLM inference lab on AWS EKS that I am building to measure what self-hosted serving costs and how it behaves on spot GPUs. The first GPU session is still to come. It runs in short burst sessions on my own AWS account and is torn down the same day. It started as a multi-cloud MLOps platform; I cut it back to AWS and LLM inference when the multi-cloud surface turned out to be unverified (ADR-017).',
+      description: 'An LLM inference lab on AWS EKS that I am building to measure what self-hosted serving costs and how it behaves on spot GPUs. The first GPU benchmark session ran in November 2026. It runs in short burst sessions on my own AWS account and is torn down the same day. It started as a multi-cloud MLOps platform; I cut it back to AWS and LLM inference when the multi-cloud surface turned out to be unverified (ADR-017).',
       constraints: [
         'One AWS account and a small monthly budget: every session is torn down the same day',
         'Spot GPU capacity only (A10G), with hard Karpenter limits',
@@ -249,6 +248,12 @@ export const caseStudies: CaseStudy[] = [
           alternative: 'Trusting registry tags and unpinned dependencies',
           tradeoff: 'More moving parts in CI; every first-party image that runs is traceable to a reviewed commit',
         },
+        {
+          area: 'Model Weights and Egress',
+          detail: 'Weights staged in S3 with a SHA-256 manifest whose digest is pinned in git; an init container verifies them before the server starts, and a NetworkPolicy keeps the pod from the model hub. Proven so far on CPU pods with a small test manifest: a wrong digest stops the pod and the hub is unreachable. Not yet run with the full model on a GPU node, and enforcement is behind a deploy flag, off by default',
+          alternative: 'Pulling weights from the model hub at start',
+          tradeoff: 'A staging step per model revision; the weights that load are the ones that were reviewed, and the serving pod needs no route to the public hub',
+        },
       ],
     },
     implementation: {
@@ -259,9 +264,12 @@ export const caseStudies: CaseStudy[] = [
       { metric: 'Serving Loop', value: 'sklearn/MLServer loop end to end on EKS, July 2026 (38 defects fixed)' },
       { metric: 'Rollback', value: 'Metric-gated, demonstrated live' },
       { metric: 'Burst Session', value: 'One clean cycle, Nov 2026: deploy 33 min, teardown 12.5 min' },
-      { metric: 'GPU Benchmarks', value: 'Not published yet' },
+      { metric: 'GPU Benchmarks', value: '7B on one spot A10G: AWQ 310 tok/s at $0.65/Mtok, bf16 114 at $1.76' },
     ],
-    link: { href: 'https://github.com/judeoyovbaire/mlops-platform', label: 'Source and runbooks' },
+    links: [
+      { href: 'https://github.com/judeoyovbaire/mlops-platform/tree/main/examples/llm-inference/results', label: 'Benchmark results and method' },
+      { href: 'https://github.com/judeoyovbaire/mlops-platform', label: 'Source and runbooks' },
+    ],
   },
 ]
 

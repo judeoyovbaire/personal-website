@@ -18,8 +18,8 @@ const proofPoints = [
   },
   {
     icon: Cpu,
-    title: 'GPU inference lab on EKS',
-    body: 'Spot A10G nodes, vLLM on KServe and a signed supply chain, rebuilt from empty state each session. The first GPU benchmark is still to come; I publish measurements, not targets.',
+    title: 'vLLM benchmarks on real GPUs',
+    body: 'One spot A10G per model, vLLM on KServe: the 4-bit AWQ build of a 7B model served 310 output tokens/s against 114 for bf16, at $0.65 against $1.76 per million output tokens. Method and limits are published with the numbers.',
     href: '/lab',
     cta: 'Visit the lab',
   },

@@ -1,7 +1,6 @@
 import Link from 'next/link'
 
 const stats = [
-  { label: 'Annual savings across two platform programmes', value: '€900K+', href: '/work' },
   { label: 'Microservices on the platform I led (PVH)', value: '200+', href: '/work#kubernetes-platform-modernization' },
   { label: 'Engineers mentored', value: '20+' },
   { label: 'Clouds run in production (AWS, Azure, GCP)', value: '3' },
@@ -13,7 +12,7 @@ export function ImpactStats() {
       <h2 id="impact" className="sr-only">
         Impact
       </h2>
-      <ul className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <ul className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {stats.map((stat) => {
           const content = (
             <>
