@@ -78,16 +78,21 @@ export function CaseStudyCard({ study }: { study: CaseStudy }) {
             {tech}
           </span>
         ))}
-        {study.link && (
-          <a
-            href={study.link.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="ml-auto inline-flex items-center gap-1.5 text-sm text-blue-700 dark:text-blue-400 hover:underline"
-          >
-            <Github size={14} aria-hidden="true" />
-            {study.link.label}
-          </a>
+        {study.links && (
+          <span className="ml-auto flex flex-wrap items-center gap-x-4 gap-y-1">
+            {study.links.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm text-blue-700 dark:text-blue-400 hover:underline"
+              >
+                <Github size={14} aria-hidden="true" />
+                {link.label}
+              </a>
+            ))}
+          </span>
         )}
       </div>
     </article>

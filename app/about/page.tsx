@@ -7,7 +7,7 @@ import { certifications } from '@/data/certifications'
 export const metadata: Metadata = pageMetadata(
   '/about',
   'About | Jude Oyovbaire',
-  'Platform engineer from Nigeria, based in Amsterdam. I lead an infrastructure team, own a production LLM gateway in healthcare, and have 10+ years of platform engineering behind me.',
+  'I design and secure sovereign AI platforms for regulated industries. Originally from Nigeria, based in Amsterdam: I lead an infrastructure team, own a production LLM gateway in healthcare, and have 10+ years of platform engineering behind me.',
 )
 
 const toolbox = [
@@ -34,8 +34,9 @@ export default function About() {
       <main id="content" className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6">About</h1>
         <p className="text-xl text-gray-700 dark:text-gray-300 mb-12 leading-relaxed">
-          I&apos;m Jude, a platform engineer originally from Nigeria, now leading an infrastructure
-          team from Amsterdam.
+          I&apos;m Jude. I design and secure sovereign AI platforms for regulated industries, from GPU
+          inference to agent controls. Originally from Nigeria, I now lead an infrastructure team
+          from Amsterdam.
         </p>
 
         <section className="mb-10" aria-labelledby="now">
@@ -43,9 +44,9 @@ export default function About() {
           <p className="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
             I lead the infrastructure team in a regulated healthcare environment and own our
             production LLM gateway: EU-resident model endpoints with a cross-provider fallback, and
-            scoped per-service keys and budgets. Outside work, I am building a GPU inference lab on
-            AWS EKS, run in short burst sessions, to measure what self-hosted LLM serving actually
-            costs on spot A10Gs; the first GPU session is still to come. Earlier side projects
+            scoped per-service keys and budgets. Outside work, I run a GPU inference lab on AWS EKS in
+            short burst sessions, to measure what self-hosted LLM serving actually costs on spot
+            A10Gs; the first vLLM benchmarks are published with their method and limits (see Lab). Earlier side projects
             (Kortex, an LLM API gateway operator, and an AI FinOps prototype) taught me where to
             build and where to adopt: today I would use the Gateway API Inference Extension for
             in-cluster model routing rather than my own router. The thread connecting all of it:
@@ -64,9 +65,8 @@ export default function About() {
           <p className="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
             I started as an SAP technical administrator at the Nigerian National Petroleum
             Corporation, then moved through on-premise infrastructure, fintech on GCP, eCommerce at
-            scale on AWS, defence-intelligence data platforms on Azure, and now healthcare. Across
-            two platform programmes I delivered €900K+ in annual savings (see Work), and I have
-            mentored 20+ engineers from their first Terraform module to owning platforms of their own.
+            scale on AWS, defence-intelligence data platforms on Azure, and now healthcare. Along the
+            way I have mentored 20+ engineers from their first Terraform module to owning platforms of their own.
           </p>
         </section>
 

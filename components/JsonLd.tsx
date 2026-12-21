@@ -6,7 +6,8 @@ const person = {
   '@type': 'Person',
   name: 'Jude Oyovbaire',
   url: SITE_URL,
-  jobTitle: 'Platform Engineer, AI Infrastructure',
+  description: 'I design and secure sovereign AI platforms, from GPU inference to agent controls, for regulated industries.',
+  worksFor: { '@type': 'Organization', name: 'myTomorrows' },
   address: { '@type': 'PostalAddress', addressLocality: 'Amsterdam', addressCountry: 'NL' },
   sameAs: ['https://github.com/judeoyovbaire', 'https://www.linkedin.com/in/judeoyovbaire/'],
 }

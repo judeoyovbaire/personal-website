@@ -1,9 +1,9 @@
 # judaire.io
 
-Source for [judaire.io](https://judaire.io), the portfolio of Jude Oyovbaire: a platform
-engineer for AI infrastructure. I lead an infrastructure team in a regulated healthcare
-environment, own its production LLM gateway, and am building a spot-GPU inference lab on
-AWS EKS ([mlops-platform](https://github.com/judeoyovbaire/mlops-platform)).
+Source for [judaire.io](https://judaire.io), the portfolio of Jude Oyovbaire: secure,
+sovereign AI platforms for regulated industries, from GPU inference to agent controls. I
+lead an infrastructure team in a regulated healthcare environment, own its production LLM
+gateway, and run a spot-GPU inference lab on AWS EKS ([mlops-platform](https://github.com/judeoyovbaire/mlops-platform)).
 
 Content rule for this repo: every claim on the site is something I can evidence. Design
 targets are labelled as targets, and side projects carry their real status.
@@ -12,7 +12,7 @@ targets are labelled as targets, and side projects carry their real status.
 
 | Route | What it shows |
 |---|---|
-| `/` | Positioning, three proof points, impact figures, latest writing |
+| `/` | Positioning, three proof points, three scale figures, latest writing |
 | `/work` | Production case studies: context, decisions with alternatives and trade-offs, measured impact |
 | `/lab` | The GPU inference lab, plus earlier learning projects with their real status |
 | `/blog` | Writing, newest first; one page per post under `/blog/<slug>`; RSS at `/feed.xml` |

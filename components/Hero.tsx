@@ -4,19 +4,14 @@ import { CV_PATH } from '@/components/siteLinks'
 export function Hero() {
   return (
     <section className="mb-12">
-      <div className="fade-in-up flex items-center gap-2 text-blue-700 dark:text-blue-400 mb-4">
-        <span className="w-2 h-2 bg-blue-600 rounded-full animate-pulse" aria-hidden="true" />
-        <span className="text-sm font-medium">Open to Staff roles in AI infrastructure</span>
-      </div>
-
       <h1
-        className="fade-in-up text-4xl md:text-6xl font-bold text-gray-900 dark:text-white mb-6"
+        className="fade-in-up text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-6"
         style={{ animationDelay: '0.05s' }}
       >
-        Platform Engineer
+        Secure, sovereign AI platforms
         <br />
         <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-          for AI Infrastructure
+          for regulated industries
         </span>
       </h1>
 
@@ -24,9 +19,10 @@ export function Hero() {
         className="fade-in-up text-xl text-gray-700 dark:text-gray-300 mb-6 max-w-3xl"
         style={{ animationDelay: '0.1s' }}
       >
-        I lead the infrastructure team in a regulated healthcare environment, where I own our
-        production LLM gateway. On my own time I am building a spot-GPU inference lab on EKS to
-        measure what self-hosted LLM serving actually costs.
+        I design and secure the platforms that let regulated companies run AI in production, from
+        GPU inference to the controls around AI agents. I lead the infrastructure team in a
+        regulated healthcare environment, where I own our production LLM gateway, and I publish
+        vLLM benchmarks from real GPUs on my own time.
       </p>
 
       <div
