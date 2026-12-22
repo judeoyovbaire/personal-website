@@ -1,5 +1,4 @@
 import { Mail } from 'lucide-react'
-import { CV_PATH } from '@/components/siteLinks'
 
 const textLink =
   'font-medium text-gray-900 dark:text-white underline decoration-gray-400 dark:decoration-gray-600 underline-offset-4 hover:decoration-accent-600 dark:hover:decoration-accent-400 transition-colors'
@@ -33,9 +32,6 @@ export function Hero() {
         >
           <Mail size={18} aria-hidden="true" />
           Get in touch
-        </a>
-        <a href={CV_PATH} download className={textLink}>
-          CV (PDF)
         </a>
         <a href="https://www.linkedin.com/in/judeoyovbaire/" target="_blank" rel="noopener noreferrer" className={textLink}>
           LinkedIn

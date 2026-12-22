@@ -156,7 +156,7 @@ export const caseStudies: CaseStudy[] = [
     pillar: 'ai',
     kind: 'work',
     context: {
-      description: 'Healthcare SaaS needing a secure, EU-compliant platform for an LLM-powered clinical trial matching API. B2B API product processing de-identified medical records through multi-model LLM inference.',
+      description: 'A healthcare SaaS needed a platform for a new LLM-powered clinical trial matching API: a B2B product that processes de-identified medical records through multi-model LLM inference, under EU data-residency expectations.',
       constraints: [
         'No existing infrastructure for the new Matching API product',
         'Isolation appropriate for processing de-identified medical data',
@@ -164,15 +164,15 @@ export const caseStudies: CaseStudy[] = [
         'Security controls appropriate for a regulated healthcare environment',
       ],
     },
-    problem: 'No existing infrastructure for the new Matching API product. Needed isolation appropriate for medical data, LLM calls to EU-resident model endpoints, SQS-driven async processing with autoscaling workers, and security controls appropriate for a regulated healthcare environment.',
+    problem: 'No existing infrastructure for the new Matching API product. It needed isolation appropriate for de-identified medical data, model calls that stay on EU-resident endpoints, asynchronous processing that scales with the queue, and security controls appropriate for a regulated healthcare environment.',
     approach: {
-      description: 'Delivered the product on the shared EKS cluster with its own namespace, a dedicated Karpenter node pool and per-service IAM, LLM calls through a shared LLM gateway, CloudFront VPC Origins for zero-exposure production APIs, and KEDA-driven autoscaling for async batch LLM processing.',
+      description: 'Delivered the product on the shared EKS cluster with workload-level isolation, model calls through a shared LLM gateway, a managed edge layer in front of the API, and queue-driven autoscaling for async batch LLM processing.',
       decisions: [
         {
           area: 'Cluster Strategy',
-          detail: 'Shared EKS cluster over a dedicated cluster. My first ADR chose a dedicated cluster; I reversed it before production. My reading of GDPR Article 32 is that it is risk-based and does not demand cluster-level separation, while a dedicated cluster meant about two weeks of setup and seven duplicated add-ons to run',
+          detail: 'Shared EKS cluster over a dedicated cluster. My first ADR chose a dedicated cluster; I reversed it before production. The isolation requirement was risk-based and workload-level separation met it, while a dedicated cluster meant weeks of setup and a second set of add-ons to run',
           alternative: 'Dedicated EKS cluster per product',
-          tradeoff: 'Faster delivery and one platform to operate; accepted a shared control plane, mitigated with a dedicated node pool, its own namespace and per-service IAM',
+          tradeoff: 'Faster delivery and one platform to operate; accepted a shared control plane, mitigated with workload-level isolation',
         },
         {
           area: 'LLM Access',
@@ -182,26 +182,26 @@ export const caseStudies: CaseStudy[] = [
         },
         {
           area: 'Production Ingress',
-          detail: 'CloudFront + VPC Origins + internal ALB over internet-facing ALB or API Gateway - ALB has no public IP, Shield Standard DDoS, EU geo-restriction at edge',
-          alternative: 'Internet-facing ALB or API Gateway',
-          tradeoff: 'ALB has no public IP, Shield Standard DDoS, EU geo-restriction at edge; accepted debugging complexity across CloudFront + ALB logs',
+          detail: 'A managed edge layer in front of the API rather than exposing the load balancer directly, so filtering and access rules are applied before traffic reaches the cluster',
+          alternative: 'A directly internet-facing load balancer or API gateway',
+          tradeoff: 'A smaller exposed surface; accepted harder debugging, because one request now has to be traced across two layers of logs',
         },
         {
           area: 'Worker Scaling',
-          detail: 'KEDA with SQS triggers over HPA with CPU metrics - queue-depth-driven scaling matches async batch workload',
+          detail: 'KEDA scaling on queue depth over HPA on CPU: workers follow the backlog, which is what an async batch workload actually needs',
           alternative: 'HPA with CPU-based metrics',
-          tradeoff: 'Queue-depth-driven scaling matches async batch workload; custom scaleOnInFlight=false and 7200s cooldown for long-running LLM tasks',
+          tradeoff: 'Scaling follows the backlog rather than CPU; scale-down had to be tuned so long-running LLM tasks are not interrupted',
         },
       ],
     },
     implementation: {
-      technologies: ['AWS EKS', 'Terraform', 'Terragrunt', 'KEDA', 'Karpenter', 'CloudFront', 'WAFv2', 'LiteLLM', 'SQS', 'RDS PostgreSQL', 'Grafana', 'Prometheus'],
-      myRole: 'Owned the infrastructure end to end: wrote the architecture ADR (and the later decision to move to the shared cluster), provisioned the AWS resources, configured CloudFront VPC Origins for production, built the observability stack (Grafana dashboard with 18 panels, 8 alert rules), ran the ingress load tests, and handed over to the product team.',
+      technologies: ['AWS EKS', 'Terraform', 'Terragrunt', 'KEDA', 'Karpenter', 'LiteLLM', 'SQS', 'RDS PostgreSQL', 'Grafana', 'Prometheus'],
+      myRole: 'Owned the infrastructure end to end: wrote the architecture ADR (and the later decision to move to the shared cluster), provisioned the AWS resources, designed the production ingress, built the dashboards and alerts, ran the ingress load tests, and handed over to the product team.',
     },
     impact: [
       { metric: 'Production Handover', value: 'March 2026' },
-      { metric: 'Edge Security', value: 'No public ALB; CloudFront + WAF (6 rules)' },
-      { metric: 'Autoscaling', value: 'Queue-driven workers scale 1→3 in 30s (KEDA)' },
+      { metric: 'Architecture', value: 'ADR reversed before production: shared cluster, workload-level isolation' },
+      { metric: 'Autoscaling', value: 'Queue-driven worker scaling (KEDA), in production' },
     ],
   },
   {

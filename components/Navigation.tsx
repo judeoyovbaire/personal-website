@@ -3,10 +3,10 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { FileText, Menu, X } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import { Github, Linkedin } from '@/components/icons/brand'
 import { ThemeToggle } from './ThemeToggle'
-import { siteLinks, CV_PATH } from './siteLinks'
+import { siteLinks } from './siteLinks'
 
 function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`)
@@ -79,15 +79,6 @@ export function Navigation() {
               aria-label="LinkedIn profile"
             >
               <Linkedin size={20} />
-            </a>
-            <a
-              href={CV_PATH}
-              className="px-3 py-1.5 border border-gray-300 dark:border-gray-700 rounded-md text-gray-900 dark:text-white hover:border-accent-600 dark:hover:border-accent-400 transition-colors text-sm font-medium flex items-center gap-2"
-              download
-              aria-label="Download CV"
-            >
-              <FileText size={16} aria-hidden="true" />
-              <span className="hidden sm:inline">CV</span>
             </a>
             <button
               ref={menuButtonRef}
