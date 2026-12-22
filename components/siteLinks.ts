@@ -6,4 +6,5 @@ export const siteLinks = [
   { href: '/about', label: 'About' },
 ] as const
 
+// Not linked from the site until the CV is regenerated (JDH-364).
 export const CV_PATH = '/JudeOyovbaire-Platform-CV.pdf'

@@ -607,12 +607,12 @@ The organizations that treat AI costs as an undifferentiated cloud bill will fin
   {
     slug: 'platform-infrastructure-llm-powered-products',
     title: 'Platform Infrastructure for LLM-Powered Products: Lessons from Building the Matching API at myTomorrows',
-    description: 'An opinionated take on building production infrastructure for LLM-powered healthcare products — why I moved from a dedicated cluster to a shared one, CloudFront VPC Origins over API Gateway, and KEDA over HPA for async LLM workloads.',
+    description: 'An opinionated take on building production infrastructure for LLM-powered healthcare products: why I moved from a dedicated cluster to a shared one, why the API sits behind an edge layer, and why KEDA beats HPA for async LLM workloads.',
     category: 'Platform Design',
     date: '2026-05-17',
     readTime: '15 min read',
     published: true,
-    technologies: ['AWS EKS', 'Terraform', 'KEDA', 'CloudFront', 'LiteLLM', 'Karpenter'],
+    technologies: ['AWS EKS', 'Terraform', 'KEDA', 'LiteLLM', 'Karpenter'],
     content: `
 ## The Problem: Building Infrastructure for a Product That Doesn't Exist Yet
 
@@ -630,30 +630,25 @@ My first ADR chose a dedicated cluster: blast-radius isolation for medical data,
 
 **What changed my mind**:
 
-- **The regulation does not ask for it.** GDPR Article 32 is risk-based. No regulator requires cluster-level separation for processing medical data; what matters is the controls you can show.
-- **The cost was not the $200-400 a month.** It was about two weeks of cluster and add-on setup, and seven duplicated add-ons to patch and upgrade for the life of the product. For a small platform team, that operational load is the real risk.
-- **The boundaries that matter can be drawn inside a cluster.** The matching API got its own namespace, a dedicated Karpenter node pool with taints (its pods share nodes only with each other), and per-service IAM scoped to its own queues, buckets and database. Partners reach it through CloudFront and WAF, never the cluster API.
+- **The regulation does not ask for it.** Data-protection law is risk-based. Nothing in it demands cluster-level separation for this kind of data; what matters is the controls you can show.
+- **The cost was not the cloud bill.** It was the weeks of cluster and add-on setup, and a second set of add-ons to patch and upgrade for the life of the product. For a small platform team, that operational load is the real risk.
+- **The boundaries that matter can be drawn inside a cluster.** Dedicated nodes, a namespace of its own and identity scoped per service give workload-level isolation without a second control plane.
 
 **My position**: For regulated data, start from the controls you need to demonstrate, not from "dedicated by default". A dedicated cluster is the right answer when you need a different control plane, upgrade cadence or blast radius than the shared platform can give. Otherwise it is cost you pay forever for isolation you could have had for less.
 
-## Position 2: CloudFront VPC Origins Over API Gateway for B2B APIs
+## Position 2: Put an Edge Layer in Front of a B2B API
 
-The production ingress architecture was the most consequential security decision. The options:
+The production ingress design was the most consequential security decision. The options:
 
-1. **Internet-facing ALB**: Simple, but the load balancer has a public IP. Attack surface includes the ALB directly.
-2. **API Gateway + VPC Link**: AWS-native, but adds latency and has throughput limits that require capacity planning.
-3. **CloudFront + VPC Origins + internal ALB**: The ALB has no public IP. All traffic enters through CloudFront, which provides Shield Standard DDoS protection, WAF integration, and geo-restriction at the edge.
+1. **An internet-facing load balancer**: simple, but the load balancer itself becomes the attack surface.
+2. **A managed API gateway**: gives you request transformation, usage plans and key management, at the price of extra latency and throughput limits you have to plan around.
+3. **A CDN edge in front of a private origin**: traffic enters through the edge, and the origin cannot be reached directly.
 
-I chose option 3. The key insight: with VPC Origins, the ALB is genuinely internal. There is no public IP to attack. Traffic can only reach it through CloudFront, which means:
+I chose option 3. Filtering and access rules are applied at the edge, before a request reaches the cluster, and the origin only accepts traffic that came through it. I am deliberately not listing the rules here: the exact controls belong in the internal ADR, not in a blog post.
 
-- DDoS mitigation happens at the edge, not at the VPC
-- WAF rules (7 managed rule groups including known bad inputs, SQL injection, and IP reputation) are evaluated before traffic ever reaches the cluster
-- EU geo-restriction is enforced at CloudFront — requests from outside the EU never reach the origin
-- The ALB security group only allows traffic from CloudFront's managed prefix list
+The tradeoff is debugging complexity. When a request fails, you have to follow it across the edge logs and the load balancer logs. I mitigated this with a dashboard that joins the log sources by request ID.
 
-The tradeoff is debugging complexity. When a request fails, you need to correlate CloudFront access logs, WAF logs, and ALB access logs. I mitigated this with a Grafana dashboard that joins these log sources by request ID.
-
-**My position**: For B2B APIs processing sensitive data, CloudFront + VPC Origins is strictly better than an internet-facing ALB. The debugging complexity is a one-time investment in observability tooling. API Gateway is the right choice when you need request transformation, usage plans, or API key management — but for a simple reverse proxy with security at the edge, CloudFront VPC Origins gives you more security with less operational overhead.
+**My position**: For B2B APIs processing sensitive data, an edge layer with a private origin beats an internet-facing load balancer. The debugging complexity is a one-time investment in observability tooling. An API gateway is the right choice when you need request transformation, usage plans or API key management; for a reverse proxy with security at the edge, it is more moving parts than the job needs.
 
 ## Position 3: KEDA Over HPA for Async LLM Workloads
 
@@ -665,13 +660,13 @@ The scaling question: how do workers scale?
 
 **KEDA with SQS triggers** scales on the right signal: queue depth. When messages accumulate, KEDA adds workers. When the queue drains, KEDA scales down.
 
-The nuance for LLM workloads is in the KEDA configuration:
+The nuance for LLM workloads is in the tuning:
 
-- \`scaleOnInFlight=false\`: Do not count in-flight messages (messages being processed) toward the scale target. LLM inference is slow — if a worker is processing a message for 60 seconds, we do not want KEDA to think it needs another worker for that message.
-- \`cooldownPeriod=7200s\`: Long-running LLM tasks mean workers should not scale down aggressively. A 2-hour cooldown prevents thrashing during sustained batch workloads.
-- Scale range 1-10: Minimum 1 worker for latency-sensitive requests, maximum 10 for batch processing spikes.
+- **Do not count in-flight messages toward the scale target.** Inference is slow. A message a worker has been processing for a minute does not need a second worker.
+- **Scale down slowly.** With long-running tasks, an aggressive cooldown causes thrashing during sustained batch work.
+- **Keep a floor of one worker** for latency-sensitive requests, and treat the ceiling as headroom, not as a measured result.
 
-In the pre-handover test, 15 messages on the search queue scaled the search workers from 1 to 3 within 30 seconds, and they scaled back down after the queue drained. The ceiling of 10 is configured headroom for batch spikes, not a measured result.
+In the pre-handover test, a small burst of messages scaled the workers out in well under a minute, and they scaled back down after the queue drained.
 
 **My position**: For any async workload where processing time is variable and CPU is not the bottleneck (LLM inference, video processing, ETL), KEDA with queue-depth triggers is strictly better than HPA with CPU metrics. The configuration requires understanding your workload's timing characteristics, but the scaling behavior is fundamentally more correct.
 
@@ -692,8 +687,8 @@ For the matching API, the ADR was a 15-page document covering cluster strategy, 
 
 Infrastructure is not done when the Terraform applies cleanly. It is done when the development team can operate it independently. The production handover for the matching API included:
 
-- **Grafana dashboard with 18 panels**: Request rates, latency percentiles, error rates, queue depth, worker scaling, pod health, node utilization, and cost tracking.
-- **8 alert rules**: Queue depth exceeding threshold, worker pod restarts, error rate spikes, certificate expiry, node pressure, and budget alerts.
+- **A dashboard**: Request rates, latency percentiles, error rates, queue depth, worker scaling, pod health, node utilization, and cost tracking.
+- **Alert rules**: Queue depth, worker restarts, error-rate spikes, certificate expiry, node pressure, and budget.
 - **Runbook**: How to deploy, how to scale manually, how to debug common issues, how to handle incidents.
 - **Infrastructure test results**: Documenting how the ingress and autoscaling behaved under load, so the team knows the envelope and what was not tested.
 
@@ -701,11 +696,11 @@ The handover document is not a formality. It is the artifact that determines whe
 
 ## Infrastructure Testing: What Was and Was Not Validated
 
-Before handing over, I ran an infrastructure readiness test. It was deliberately not an application load test: the full path (API → SQS → worker → LLM gateway → models) needed an application API key provisioned in the database and was the product team's test to run.
+Before handing over, I ran an infrastructure readiness test. It was deliberately not an application load test: the full path (API → queue → worker → LLM gateway → models) was the product team's test to run.
 
-- **Ingress**: through CloudFront and WAF to the internal ALB, about 150 requests per second at 50 concurrent connections (p50 304 ms, p99 427 ms), with zero failures. These requests hit a lightweight health endpoint, so they test the edge and ingress, not the application.
-- **Queue-driven scaling**: 15 messages on the search queue scaled the search workers from 1 to 3 replicas within 30 seconds. The match worker correctly stayed at 1, because it only scales on visible messages (scaleOnInFlight=false).
-- **Stability**: zero pod restarts across the whole run. Karpenter did not need new nodes; the existing nodes had headroom.
+- **Ingress**: sustained load through the edge to a lightweight health endpoint, with zero failures. That tests the edge and ingress, not the application.
+- **Queue-driven scaling**: a burst of messages scaled the affected workers out, while a second worker type correctly stayed put because its queue had no visible backlog.
+- **Stability**: zero pod restarts across the whole run, and no new nodes were needed.
 
 What it proved: the edge, ingress and autoscaling behave as designed. What it did not prove: how the system behaves under real LLM latency, which is where the timeout and retry tuning later mattered most.
 
@@ -713,11 +708,11 @@ What it proved: the edge, ingress and autoscaling behave as designed. What it di
 
 **Start with the observability dashboard earlier**: I built the Grafana dashboard after implementation. Building it during implementation would have caught configuration issues sooner — several KEDA tuning parameters were adjusted based on dashboard observations during stress testing.
 
-**Document the CloudFront + ALB log correlation pattern from day one**: The development team spent time debugging a WAF false positive because they did not know how to correlate CloudFront request IDs with ALB access logs. This should have been in the runbook from the start.
+**Document the log correlation pattern from day one**: The development team spent time debugging a false positive at the edge because they did not know how to correlate edge request IDs with load balancer logs. This should have been in the runbook from the start.
 
 ## The Thread
 
-This project reinforced my core belief about platform engineering: the infrastructure decisions that matter most are not about which tool to use, but about where to draw boundaries. Dedicated vs. shared clusters is a boundary decision. Internal vs. external ALB is a boundary decision. Queue-depth vs. CPU scaling is about choosing the right signal for the boundary between "needs more capacity" and "has enough."
+This project reinforced my core belief about platform engineering: the infrastructure decisions that matter most are not about which tool to use, but about where to draw boundaries. Dedicated vs. shared clusters is a boundary decision. Where the edge sits is a boundary decision. Queue-depth vs. CPU scaling is about choosing the right signal for the boundary between "needs more capacity" and "has enough."
 
 Good platform engineering is boundary engineering. The tools are interchangeable; the boundaries are architectural.
 
