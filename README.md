@@ -16,7 +16,7 @@ targets are labelled as targets, and side projects carry their real status.
 | `/work` | Production case studies: context, decisions with alternatives and trade-offs, measured impact |
 | `/lab` | The GPU inference lab, plus earlier learning projects with their real status |
 | `/blog` | Writing, newest first; one page per post under `/blog/<slug>`; RSS at `/feed.xml` |
-| `/about` | Current focus, background, toolbox, certifications |
+| `/about` | Current focus, background, toolbox |
 
 `/projects`, `/platforms` and `/opensource` redirect permanently to `/work` or `/lab`.
 
@@ -26,7 +26,7 @@ Next.js 16 (App Router, statically rendered), React 19, TypeScript, Tailwind CSS
 Lucide icons, deployed on Vercel with Vercel Analytics. Animations are CSS only and
 respect `prefers-reduced-motion`; content is in the HTML and visible without JavaScript.
 
-Content lives in `data/*.ts` (posts, case studies, projects, certifications). Blog posts
+Content lives in `data/*.ts` (posts, case studies, projects). Blog posts
 use a small markdown subset rendered by `app/blog/[slug]/page.tsx`; text is HTML-escaped
 before formatting.
 

@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import { pageMetadata } from '@/components/siteMetadata'
 import { Navigation } from '@/components/Navigation'
 import { PersonJsonLd } from '@/components/JsonLd'
-import { certifications } from '@/data/certifications'
 
 export const metadata: Metadata = pageMetadata(
   '/about',
@@ -89,27 +88,6 @@ export default function About() {
               <li key={principle.title} className="p-4 rounded-md border border-gray-200 dark:border-gray-700">
                 <h3 className="font-semibold text-gray-900 dark:text-white mb-1">{principle.title}</h3>
                 <p className="text-sm text-gray-700 dark:text-gray-300">{principle.body}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="mb-10" aria-labelledby="certifications">
-          <h2 id="certifications" className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Certifications</h2>
-          <h3 className="font-mono text-xs uppercase tracking-widest text-gray-600 dark:text-gray-400 mb-2">Current</h3>
-          <ul className="space-y-1 text-gray-700 dark:text-gray-300 mb-6">
-            {certifications.filter((cert) => !cert.expired).map((cert) => (
-              <li key={cert.name}>
-                {cert.fullName} <span className="text-gray-600 dark:text-gray-400">({cert.issuer})</span>
-              </li>
-            ))}
-          </ul>
-          <h3 className="font-mono text-xs uppercase tracking-widest text-gray-600 dark:text-gray-400 mb-2">Expired</h3>
-          <ul className="space-y-1 text-gray-700 dark:text-gray-300">
-            {certifications.filter((cert) => cert.expired).map((cert) => (
-              <li key={cert.name}>
-                {cert.fullName}{' '}
-                <span className="text-gray-600 dark:text-gray-400">({cert.issuer}, expired {cert.expired})</span>
               </li>
             ))}
           </ul>

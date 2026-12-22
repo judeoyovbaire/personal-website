@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   creator: 'Jude Oyovbaire',
   openGraph: {
     title: 'Jude Oyovbaire - Secure, sovereign AI platforms for regulated industries',
-    description: 'Secure, sovereign AI platforms for regulated industries, from GPU inference to agent controls.',
+    description: 'I design and secure sovereign AI platforms for regulated industries, from GPU inference to agent controls.',
     type: 'website',
     locale: 'en_US',
     siteName: 'Jude Oyovbaire',
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Jude Oyovbaire - Secure, sovereign AI platforms for regulated industries',
-    description: 'Secure, sovereign AI platforms for regulated industries, from GPU inference to agent controls.',
+    description: 'I design and secure sovereign AI platforms for regulated industries, from GPU inference to agent controls.',
   },
 }
 
