@@ -39,6 +39,9 @@ export function Hero() {
         <a href="https://github.com/judeoyovbaire" target="_blank" rel="noopener noreferrer" className={textLink}>
           GitHub
         </a>
+        <a href="mailto:judeoyovbaire@gmail.com?subject=CV%20request" className={textLink}>
+          CV on request
+        </a>
       </div>
     </section>
   )
